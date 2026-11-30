@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:the-hidden-canopy:dasre:plugin:receipt:v1",
+  "title": "DASRE local plugin evidence receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "plugin_version",
+    "operation",
+    "status",
+    "error",
+    "data",
+    "evidence",
+    "authority",
+    "receipt_id"
+  ],
+  "properties": {
+    "schema": {
+      "const": "dasre.plugin.receipt/v1"
+    },
+    "plugin_version": {
+      "const": "0.2.0"
+    },
+    "operation": {
+      "enum": [
+        "preflight",
+        "verify-package"
+      ]
+    },
+    "status": {
+      "enum": [
+        "READY",
+        "VERIFIED",
+        "REJECTED",
+        "BLOCKED",
+        "ERROR"
+      ]
+    },
+    "error": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "pattern": "^[A-Z_]+$"
+            },
+            "message": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "data": {
+      "type": "object"
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "exit_code": {
+          "type": "integer"
+        },
+        "help_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "stderr_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "artifact_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "artifact_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cli_exit_code": {
+          "type": "integer"
+        },
+        "cli_stdout_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "cli_stderr_sha256": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_approval",
+        "input_scope",
+        "network",
+        "writes"
+      ],
+      "properties": {
+        "claim_approval": {
+          "const": "HUMAN_ONLY"
+        },
+        "input_scope": {
+          "const": "EXPLICIT_LOCAL_ARTIFACT"
+        },
+        "network": {
+          "const": "NONE_BY_HELPER"
+        },
+        "writes": {
+          "const": "TEMPORARY_SNAPSHOT_ONLY"
+        }
+      }
+    },
+    "receipt_id": {
+      "$ref": "#/$defs/digest"
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "READY",
+              "VERIFIED"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "REJECTED",
+              "BLOCKED",
+              "ERROR"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "preflight"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "enum": [
+              "READY",
+              "BLOCKED",
+              "ERROR"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "verify-package"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "enum": [
+              "VERIFIED",
+              "REJECTED",
+              "BLOCKED",
+              "ERROR"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "VERIFIED",
+              "REJECTED"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "required": [
+              "artifact_sha256",
+              "artifact_bytes",
+              "cli_exit_code",
+              "cli_stdout_sha256",
+              "cli_stderr_sha256"
+            ]
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "checker_status",
+              "checks_total",
+              "checks_failed",
+              "interpretation",
+              "raw_check_detail_retained"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "checker_status": {
+                "enum": [
+                  "VERIFIED",
+                  "REJECTED"
+                ]
+              },
+              "checks_total": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "checks_failed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "interpretation": {
+                "type": "string"
+              },
+              "raw_check_detail_retained": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "hidden-canopy.plugin-release-bundle.v1",
+  "artifacts": [
+    {
+      "slug": "dasre",
+      "archive": "dasre-plugin-0.3.0-review.zip",
+      "sha256": "373179d3f327a1c73174492fe8ca1ffa1b655149f089249f6e55477510030639",
+      "bytes": 43444
+    }
+  ]
+}

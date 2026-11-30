@@ -1,0 +1,37 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "$id":"urn:the-hidden-canopy:plugin-receipt:v1:dasre",
+ "type":"object","additionalProperties":false,
+ "required":["schema","producer","operation","status","code","input_sha256","evidence","receipt_id"],
+ "properties":{
+   "schema":{"const":"hidden-canopy.plugin-receipt.v1"},
+   "producer":{"const":"dasre"},
+   "operation":{"const":"evidence.validate"},
+   "status":{"enum":["accepted","rejected"]},
+   "code":{"type":"string","pattern":"^[A-Z_]+$"},
+   "input_sha256":{"oneOf":[{"type":"null"},{"$ref":"#/$defs/digest"}]},
+   "evidence":{"oneOf":[{"type":"null"},{"$ref":"#/$defs/evidence"}]},
+   "receipt_id":{"$ref":"#/$defs/digest"}
+ },
+ "$defs":{
+   "digest":{"type":"string","pattern":"^sha256:[a-f0-9]{64}$"},
+   "evidence":{"type":"object","additionalProperties":false,
+    "required":["source_producer","artifact_kind","artifact_sha256","artifact_bytes","producer_receipt_id","summary","attachment_check","verification_scope"],
+    "properties":{
+      "source_producer":{"enum":["foundry","cartographer","vanta-public-core","elucidary"]},
+      "artifact_kind":{"enum":["foundry-metadata-receipt","cartographer-asset-receipt","vanta-public-evidence-receipt","elucidary-repository-receipt"]},
+      "artifact_sha256":{"$ref":"#/$defs/digest"},
+      "artifact_bytes":{"type":"integer","minimum":1,"maximum":65536},
+      "producer_receipt_id":{"$ref":"#/$defs/digest"},
+      "summary":{"type":"object","additionalProperties":false,"required":["status","scope","contract_tier"],"properties":{
+       "status":{"const":"metadata_admitted"},"scope":{"enum":["static-model-metadata","static-asset-metadata","public-source-evidence","static-repository-analysis"]},"contract_tier":{"enum":["observed","experimental"]}}},
+      "attachment_check":{"enum":["not_supplied","canonical_receipt_match"]},
+      "verification_scope":{"enum":["metadata_shape_only","canonical_receipt_consistency_only"]}
+    }
+   }
+ },
+ "allOf":[
+  {"if":{"properties":{"status":{"const":"accepted"}}},"then":{"properties":{"code":{"const":"METADATA_ADMITTED"},"input_sha256":{"$ref":"#/$defs/digest"},"evidence":{"$ref":"#/$defs/evidence"}}}},
+  {"if":{"properties":{"status":{"const":"rejected"}}},"then":{"properties":{"input_sha256":{"type":"null"},"evidence":{"type":"null"}}}}
+ ]
+}

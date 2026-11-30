@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dasre",
+  "version": "0.3.0",
+  "description": "Review documentary claims, check them against separate evidence, and independently verify exported evidence packages with the local DASRE CLI.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "DASRE Verification Laboratory",
+        "shortDescription": "Reconcile claims against evidence locally.",
+        "longDescription": "Use the free DASRE command-line application to review claims, run deterministic evidence checks, and independently verify portable reports. Requires a local DASRE installation; no hosted DASRE service.",
+        "developerName": "The Hidden Canopy LLC",
+        "category": "Productivity",
+        "websiteURL": "https://github.com/The-Hidden-Canopy/Digital-Agnostic-System-Reconciliation-Engine",
+        "defaultPrompt": [
+          "Compare the claims in my specification with a separate configuration file.",
+          "Independently verify this DASRE evidence package."
+        ]
+      }
+    }
+  },
+  "author": {
+    "name": "The Hidden Canopy LLC"
+  },
+  "homepage": "https://github.com/The-Hidden-Canopy/Digital-Agnostic-System-Reconciliation-Engine",
+  "repository": "https://github.com/The-Hidden-Canopy/Digital-Agnostic-System-Reconciliation-Engine",
+  "license": "Apache-2.0",
+  "keywords": [
+    "verification",
+    "reconciliation",
+    "evidence",
+    "local-first",
+    "documents"
+  ]
+}

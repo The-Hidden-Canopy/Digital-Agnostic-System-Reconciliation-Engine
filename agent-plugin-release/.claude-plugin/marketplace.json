@@ -1,0 +1,14 @@
+{
+  "name": "dasre-release",
+  "owner": {
+    "name": "The Hidden Canopy LLC"
+  },
+  "plugins": [
+    {
+      "name": "dasre",
+      "source": "./plugins/dasre",
+      "description": "DASRE public evidence verification"
+    }
+  ],
+  "description": "Free public agent plugin integration."
+}

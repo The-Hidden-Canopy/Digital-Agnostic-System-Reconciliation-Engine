@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DASRE documented local operation inputs",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operation"
+      ],
+      "properties": {
+        "operation": {
+          "const": "preflight"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operation",
+        "artifact_root",
+        "relative_zip"
+      ],
+      "properties": {
+        "operation": {
+          "const": "verify-package"
+        },
+        "artifact_root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relative_zip": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\.[zZ][iI][pP]$"
+        }
+      }
+    }
+  ]
+}
