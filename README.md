@@ -1,5 +1,9 @@
 # DASRE - Verification Laboratory
 
+[English](#english) · [简体中文](#简体中文) · [日本語](#日本語) · [Français](#français)
+
+### English
+
 DASRE (Digital Agnostic System Reconciliation Engine) is an Open Canopy project by The Hidden Canopy LLC.
 It is licensed under Apache-2.0 and follows the [Open Canopy Contract](OPEN_CANOPY_CONTRACT.md).
 
@@ -17,6 +21,18 @@ Inputs: **PDF, JSON, Markdown, SQL** (SQL is parsed, never executed). Everything
 > **Status: a working local application, not a release.** See [`docs/STATUS.md`](docs/STATUS.md) for exactly what is
 > built, what was tested, and what is deliberately not built yet. Nothing here is legal or compliance advice; a
 > `SUPPORTED` verdict means "the evidence agrees with the reviewed claim", not "the claim is true".
+
+### 简体中文
+
+DASRE 是一个本地优先的文档核验工作台。用户可以审核从文档提取的待核实陈述，用确定性规则对照其他文档中的证据，并导出可由独立核验工具离线复核的证据包。无需云端账号或 AI 服务。
+
+### 日本語
+
+DASRE は、文書を検証するためのローカルファーストのツールです。文書から抽出した主張の候補を人がレビューし、他の文書に含まれる証拠と決定論的なルールで照合します。結果は、独立した検証ツールでオフラインでも再検証できる証拠パッケージとして出力できます。クラウドアカウントや AI サービスは不要です。
+
+### Français
+
+DASRE est un atelier de vérification documentaire conçu pour fonctionner en local. Une personne examine les affirmations extraites des documents, puis des règles déterministes les confrontent aux éléments de preuve issus d’autres documents. Les résultats sont exportés dans un dossier de preuves portable qu’un outil indépendant peut revérifier hors ligne. Aucun compte cloud ni service d’IA n’est requis.
 
 ## Quick start
 
