@@ -47,6 +47,8 @@ pip install ".[pdf]"            # the 'pdf' extra (pypdf) is optional; without i
 verifier-lab --workspace .workspace serve      # http://127.0.0.1:8765/  (loopback only)
 ```
 
+For a step-by-step claim review, export, and separate offline check, see the [offline verification tutorial](docs/TUTORIAL_OFFLINE_VERIFICATION.md).
+
 Try the tutorial files in [`fixtures/tutorial/`](fixtures/tutorial/) (expected verdicts are in
 [`fixtures/README.md`](fixtures/README.md)): import `product-spec.md`, `service-config.json` and
 `schema.sql` (declare dialect `postgresql`), approve the spec's candidate claims, run them against the config

@@ -1,5 +1,6 @@
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -36,6 +37,28 @@ class Cli(unittest.TestCase):
             self.assertIn("refusing to overwrite", err)
             rc, res, _ = cli("verify-package", target, ws=ws)
             self.assertEqual((rc, res["status"]), (0, "VERIFIED"))
+            # The tutorial's verifier needs only its own file, the package and
+            # the standard library. -I ignores PYTHONPATH and the working dir.
+            with tempfile.TemporaryDirectory() as independent:
+                checker = Path(independent) / "checker.py"
+                package = Path(independent) / "tutorial.zip"
+                shutil.copyfile(ROOT / "src/verifier_lab/checker.py", checker)
+                shutil.copyfile(target, package)
+                def independently_check(path):
+                    return subprocess.run([sys.executable, "-I", str(checker), str(path)],
+                                          cwd=independent, capture_output=True, text=True)
+                checked = independently_check(package)
+                checked_result = json.loads(checked.stdout)
+                self.assertEqual((checked.returncode, checked_result["status"]), (0, "VERIFIED"))
+                self.assertEqual(len(checked_result["findings"]), 2)
+                self.assertTrue(all(f["accepted"] and f["checked"] == "re-derived"
+                                    for f in checked_result["findings"]))
+                damaged = bytearray(package.read_bytes())
+                damaged[len(damaged) // 2] ^= 0xFF
+                bad_package = Path(independent) / "tampered.zip"
+                bad_package.write_bytes(damaged)
+                rejected = independently_check(bad_package)
+                self.assertEqual((rejected.returncode, json.loads(rejected.stdout)["status"]), (3, "REJECTED"))
             data = bytearray(Path(target).read_bytes())
             data[len(data) // 2] ^= 0xFF
             Path(target + ".bad").write_bytes(bytes(data))
