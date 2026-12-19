@@ -42,8 +42,12 @@ jobs:
         run: |
           python -m pip install --require-hashes -r tools/release-build-requirements.txt -r tools/release-pdf-requirements.txt
           python -m pip install --no-build-isolation --no-deps -e .
-      - name: Verify independent-checker tutorial on required Linux isolation
-        run: python -m unittest tests.e2e.test_cli.Cli.test_import_approve_check_export_verify_and_exit_codes -v
+      - name: Verify independent-checker tutorial offline on required Linux isolation
+        run: |
+          unshare --net sh -ec '
+            python -c "import socket; assert [name for _, name in socket.if_nameindex()] == [\"lo\"]"
+            python -m unittest tests.e2e.test_cli.Cli.test_import_approve_check_export_verify_and_exit_codes -v
+          '
       - name: Unit, contract, adversarial and integration tests
         run: python -m unittest discover -s tests -t .
       - name: Install browser test tools
